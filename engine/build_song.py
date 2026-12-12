@@ -33,7 +33,7 @@ def download(url, outdir):
     wav = os.path.join(outdir, "source.wav")
     if os.path.exists(wav):
         return wav
-    run(["yt-dlp", "-f", "bestaudio", "-x", "--audio-format", "wav",
+    run([os.environ.get("YTDLP", "yt-dlp"), "-f", "bestaudio", "-x", "--audio-format", "wav",
          "--audio-quality", "0", "-o", os.path.join(outdir, "source.%(ext)s"), url])
     return wav
 
